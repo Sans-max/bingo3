@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BINGO TECH | Sistema Futurista</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body { 
+            font-family: 'Segoe UI', 'Roboto', sans-serif; 
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px; 
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        /* Efectos de fondo futurista */
+        .bg-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .grid-lines {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                linear-gradient(90deg, rgba(0,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(0,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            transform: perspective(500px) rotateX(60deg);
+        }
+        
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+        
+        .glow-circle {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,255,255,0.3) 0%, transparent 70%);
+            filter: blur(40px);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .glow-circle:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .glow-circle:nth-child(2) {
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+        
+        /* Pantalla de acceso */
+        .access-container {
+            max-width: 500px; 
+            width: 100%;
+            background: rgba(16, 18, 27, 0.9);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 
+                0 0 50px rgba(0, 255, 255, 0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .access-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+        
+        .access-container:hover::before {
+            left: 100%;
+        }
+        
+        h1 { 
+            text-align: center; 
+            color: #00ffff;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: 300;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            color: #8892b0;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .role-selector {
+            display: flex;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            background: rgba(10, 12, 20, 0.8);
+            position: relative;
+        }
+        
+        .role-btn {
+            flex: 1;
+            padding: 15px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #8892b0;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .role-btn.active {
+            color: #00ffff;
+        }
+        
+        .selector-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            transition: all 0.3s ease;
+            border-radius: 15px;
+        }
+        
+        .access-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        input { 
+            width: 100%; 
+            padding: 15px 20px;
+            background: rgba(10, 12, 20, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            font-size: 16px;
+            color: #00ffff;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        input::placeholder {
+            color: #556080;
+        }
+        
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #00ffff;
+        }
+        
+        button { 
+            padding: 15px;
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            color: #0a0c14;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.4);
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Estilos para el host */
+        .host-container { 
+            max-width: 800px; 
+            width: 100%;
+            background: rgba(16, 18, 27, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 
+                0 0 50px rgba(0, 255, 255, 0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .control-panel { 
+            background: rgba(10, 12, 20, 0.8);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        
+        .panel-title {
+            color: #00ffff;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(16, 18, 27, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            color: #00ffff;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        .player-link { 
+            background: rgba(16, 18, 27, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            word-break: break-all;
+            color: #00ffff;
+            border: 1px dashed rgba(0, 255, 255, 0.3);
+            font-family: monospace;
+        }
+        
+        .words-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); 
+            gap: 10px; 
+            margin: 15px 0; 
+            max-height: 200px; 
+            overflow-y: auto;
+            padding: 10px;
+            background: rgba(16, 18, 27, 0.5);
+            border-radius: 10px;
+        }
+        
+        .word-item { 
+            padding: 10px;
+            text-align: center;
+            background: rgba(10, 12, 20, 0.8);
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            color: #8892b0;
+            transition: all 0.3s ease;
+        }
+        
+        .word-item:hover {
+            border-color: #00ffff;
+            color: #00ffff;
+        }
+        
+        .word-item.called { 
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            color: #0a0c14;
+            border-color: #00ffff;
+            transform: scale(1.05);
+        }
+        
+        /* Estilos para el jugador */
+        .player-container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(16, 18, 27, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 
+                0 0 50px rgba(0, 255, 255, 0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .player-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        
+        .player-name {
+            font-size: 1.8em;
+            color: #00ffff;
+            font-weight: 300;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+        
+        .bingo-card {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(10, 12, 20, 0.8);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        
+        .bingo-cell {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(16, 18, 27, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #8892b0;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9em;
+        }
+        
+        .bingo-cell:hover {
+            border-color: #00ffff;
+            color: #00ffff;
+            transform: translateY(-2px);
+        }
+        
+        .bingo-cell.marked {
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            color: #0a0c14;
+            border-color: #00ffff;
+            transform: scale(1.05);
+        }
+        
+        .called-words {
+            background: rgba(10, 12, 20, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        
+        .called-words-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .called-word {
+            background: rgba(16, 18, 27, 0.8);
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: #00ffff;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            font-size: 0.9em;
+        }
+        
+        .back-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            margin-top: 20px;
+        }
+        
+        .back-btn:hover {
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        /* Notificación de bingo */
+        .bingo-notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            color: #0a0c14;
+            padding: 40px 60px;
+            border-radius: 20px;
+            font-size: 3em;
+            font-weight: bold;
+            z-index: 1000;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.7);
+            text-align: center;
+            animation: bingoPop 0.5s ease-out;
+        }
+        
+        @keyframes bingoPop {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            70% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Efectos de fondo -->
+    <div class="bg-effects">
+        <div class="grid-lines"></div>
+        <div class="glow-circle"></div>
+        <div class="glow-circle"></div>
+    </div>
+    
+    <!-- Pantalla de acceso -->
+    <div id="accessScreen" class="access-container">
+        <h1>BINGO TECH</h1>
+        <div class="subtitle">Sistema de Juego Arquitectónico</div>
+        
+        <div class="role-selector">
+            <div class="selector-slider"></div>
+            <button id="hostBtn" class="role-btn">HOST</button>
+            <button id="playerBtn" class="role-btn active">JUGADOR</button>
+        </div>
+        
+        <div id="hostAccess" class="access-form hidden">
+            <div class="input-group">
+                <input type="password" id="hostPassword" placeholder="Contraseña de acceso">
+                <span class="input-icon">🔒</span>
+            </div>
+            <button id="hostLoginBtn">ACCEDER COMO HOST</button>
+        </div>
+        
+        <div id="playerAccess" class="access-form">
+            <div class="input-group">
+                <input type="text" id="playerName" placeholder="Ingresa tu nombre de jugador">
+                <span class="input-icon">👤</span>
+            </div>
+            <button id="playerLoginBtn">INGRESAR AL JUEGO</button>
+        </div>
+    </div>
+    
+    <!-- Pantalla del Host -->
+    <div id="hostScreen" class="host-container hidden">
+        <h1>PANEL DE CONTROL HOST</h1>
+        <div class="subtitle">Gestión del Juego de Bingo</div>
+        
+        <div class="control-panel">
+            <div class="panel-title">⚙️ CONFIGURACIÓN DEL JUEGO</div>
+            <textarea id="wordsInput" placeholder="Ingresa las palabras separadas por comas...">CPU,RAM,GPU,ALU,CACHE,BUS,CLOCK,ROM,HDD,SSD,BIOS,USB,SOCKET,CORE,THREAD,CACHE L1</textarea>
+            <button onclick="startGame()">🎲 INICIAR JUEGO</button>
+        </div>
+
+        <div class="control-panel">
+            <div class="panel-title">📢 CONTROL DEL CALLER</div>
+            <div id="gameStatus" style="text-align: center; padding: 15px; background: rgba(16,18,27,0.8); border-radius: 10px; margin: 15px 0; color: #00ffff; border: 1px solid rgba(0,255,255,0.3);">
+                JUEGO NO INICIADO
+            </div>
+            <button onclick="callRandomWord()">📢 LLAMAR PALABRA ALEATORIA</button>
+            <div class="words-grid" id="wordsContainer"></div>
+        </div>
+
+        <div class="control-panel">
+            <div class="panel-title">📱 ENLACE PARA JUGADORES</div>
+            <div class="player-link" id="playerLink">
+                https://bingo-tech.vercel.app/jugador.html
+            </div>
+            <button onclick="copyLink()">📋 COPIAR ENLACE</button>
+        </div>
+        
+        <button id="hostLogoutBtn" class="back-btn">CERRAR SESIÓN</button>
+    </div>
+    
+    <!-- Pantalla del Jugador -->
+    <div id="playerScreen" class="player-container hidden">
+        <div class="player-header">
+            <h1>CARTÓN DE BINGO</h1>
+            <div class="player-name" id="displayPlayerName"></div>
+        </div>
+        
+        <div class="bingo-card" id="bingoCard">
+            <!-- Las celdas del cartón se generarán dinámicamente aquí -->
+        </div>
+        
+        <div class="called-words">
+            <div class="panel-title">📢 PALABRAS LLAMADAS</div>
+            <div class="called-words-list" id="calledWordsList">
+                <!-- Las palabras llamadas se mostrarán aquí -->
+            </div>
+        </div>
+        
+        <button id="playerLogoutBtn" class="back-btn">VOLVER AL INICIO</button>
+    </div>
+
+    <script>
+        // Elementos DOM
+        const accessScreen = document.getElementById('accessScreen');
+        const hostScreen = document.getElementById('hostScreen');
+        const playerScreen = document.getElementById('playerScreen');
+        
+        const hostBtn = document.getElementById('hostBtn');
+        const playerBtn = document.getElementById('playerBtn');
+        const hostAccess = document.getElementById('hostAccess');
+        const playerAccess = document.getElementById('playerAccess');
+        const selectorSlider = document.querySelector('.selector-slider');
+        
+        const hostPassword = document.getElementById('hostPassword');
+        const hostLoginBtn = document.getElementById('hostLoginBtn');
+        const playerName = document.getElementById('playerName');
+        const playerLoginBtn = document.getElementById('playerLoginBtn');
+        
+        const displayPlayerName = document.getElementById('displayPlayerName');
+        const bingoCard = document.getElementById('bingoCard');
+        const calledWordsList = document.getElementById('calledWordsList');
+        
+        const hostLogoutBtn = document.getElementById('hostLogoutBtn');
+        const playerLogoutBtn = document.getElementById('playerLogoutBtn');
+        
+        // Variables del juego
+        let allWords = [];
+        let calledWords = [];
+        let playerCard = [];
+        const HOST_PASSWORD = "admin123"; // Contraseña del host
+        
+        // Funciones de acceso
+        function showBingoNotification() {
+            const notification = document.createElement('div');
+            notification.className = 'bingo-notification';
+            notification.textContent = '🎉 ¡BINGO COMPLETO! 🎉';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 3000);
+        }
+        
+        // Cambiar entre host y jugador
+        hostBtn.addEventListener('click', () => {
+            hostBtn.classList.add('active');
+            playerBtn.classList.remove('active');
+            hostAccess.classList.remove('hidden');
+            playerAccess.classList.add('hidden');
+            selectorSlider.style.transform = 'translateX(0)';
+        });
+        
+        playerBtn.addEventListener('click', () => {
+            playerBtn.classList.add('active');
+            hostBtn.classList.remove('active');
+            playerAccess.classList.remove('hidden');
+            hostAccess.classList.add('hidden');
+            selectorSlider.style.transform = 'translateX(100%)';
+        });
+        
+        // Verificar contraseña del host
+        hostLoginBtn.addEventListener('click', () => {
+            if (hostPassword.value === HOST_PASSWORD) {
+                accessScreen.classList.add('hidden');
+                hostScreen.classList.remove('hidden');
+                startGame();
+            } else {
+                alert('Contraseña incorrecta. Intenta nuevamente.');
+            }
+        });
+        
+        // Acceso del jugador
+        playerLoginBtn.addEventListener('click', () => {
+            const name = playerName.value.trim();
+            if (name === '') {
+                alert('Por favor ingresa tu nombre');
+                return;
+            }
+            
+            displayPlayerName.textContent = name;
+            accessScreen.classList.add('hidden');
+            playerScreen.classList.remove('hidden');
+            generatePlayerCard();
+            updateCalledWordsDisplay();
+        });
+        
+        // Cerrar sesión
+        hostLogoutBtn.addEventListener('click', () => {
+            hostScreen.classList.add('hidden');
+            accessScreen.classList.remove('hidden');
+            hostPassword.value = '';
+        });
+        
+        playerLogoutBtn.addEventListener('click', () => {
+            playerScreen.classList.add('hidden');
+            accessScreen.classList.remove('hidden');
+            playerName.value = '';
+        });
+        
+        // Funciones del juego
+        function startGame() {
+            const input = document.getElementById('wordsInput').value;
+            allWords = input.split(',').map(w => w.trim()).filter(w => w);
+            
+            if (allWords.length < 16) {
+                alert('Se necesitan al menos 16 palabras');
+                return;
+            }
+
+            calledWords = [];
+            updateWordsDisplay();
+            document.getElementById('gameStatus').textContent = `JUEGO ACTIVO - ${allWords.length} PALABRAS`;
+            
+            // Actualizar link
+            const baseUrl = window.location.href.replace('index.html', '');
+            document.getElementById('playerLink').textContent = baseUrl + 'jugador.html';
+        }
+
+        function callRandomWord() {
+            if (allWords.length === 0) {
+                alert('Inicia el juego primero');
+                return;
+            }
+
+            const available = allWords.filter(w => !calledWords.includes(w));
+            if (available.length === 0) {
+                alert('¡Todas las palabras han sido llamadas!');
+                return;
+            }
+
+            const word = available[Math.floor(Math.random() * available.length)];
+            calledWords.push(word);
+            updateWordsDisplay();
+            updateCalledWordsDisplay();
+            
+            // Mostrar notificación grande
+            showWordNotification(word);
+        }
+
+        function updateWordsDisplay() {
+            const container = document.getElementById('wordsContainer');
+            container.innerHTML = '';
+            
+            allWords.forEach(word => {
+                const element = document.createElement('div');
+                element.className = calledWords.includes(word) ? 'word-item called' : 'word-item';
+                element.textContent = word;
+                element.onclick = () => {
+                    if (!calledWords.includes(word)) {
+                        calledWords.push(word);
+                        updateWordsDisplay();
+                        updateCalledWordsDisplay();
+                        showWordNotification(word);
+                    }
+                };
+                container.appendChild(element);
+            });
+        }
+        
+        function updateCalledWordsDisplay() {
+            calledWordsList.innerHTML = '';
+            calledWords.forEach(word => {
+                const element = document.createElement('div');
+                element.className = 'called-word';
+                element.textContent = word;
+                calledWordsList.appendChild(element);
+            });
+        }
+
+        function showWordNotification(word) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                background: linear-gradient(45deg, #00ffff, #0080ff); color: #0a0c14; 
+                padding: 30px 50px; border-radius: 15px; font-size: 2.5em; font-weight: bold; 
+                z-index: 1000; box-shadow: 0 0 50px rgba(0,255,255,0.7);
+            `;
+            notification.textContent = `📢 ${word}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => document.body.removeChild(notification), 2000);
+        }
+
+        function copyLink() {
+            const link = document.getElementById('playerLink').textContent;
+            navigator.clipboard.writeText(link).then(() => alert('Enlace copiado al portapapeles'));
+        }
+        
+        // Generar cartón del jugador
+        function generatePlayerCard() {
+            bingoCard.innerHTML = '';
+            playerCard = [];
+            
+            // Seleccionar 16 palabras aleatorias para el cartón
+            const shuffled = [...allWords].sort(() => 0.5 - Math.random());
+            playerCard = shuffled.slice(0, 16);
+            
+            // Crear las celdas del cartón
+            playerCard.forEach(word => {
+                const cell = document.createElement('div');
+                cell.className = 'bingo-cell';
+                cell.textContent = word;
+                cell.onclick = () => {
+                    cell.classList.toggle('marked');
+                    checkBingo();
+                };
+                bingoCard.appendChild(cell);
+            });
+        }
+        
+        // Verificar si hay bingo COMPLETO (todas las casillas marcadas)
+        function checkBingo() {
+            const markedCells = document.querySelectorAll('.bingo-cell.marked');
+            const totalCells = document.querySelectorAll('.bingo-cell').length;
+            
+            // Verificar si TODAS las casillas están marcadas
+            if (markedCells.length === totalCells && totalCells > 0) {
+                showBingoNotification();
+            }
+        }
+
+        // Inicializar
+        startGame();
+    </script>
+</body>
+</html>
